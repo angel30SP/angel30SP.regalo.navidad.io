@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #1a2634; /* Fondo azul noche invernal */
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 3rem;
+    color: #f8d568; /* Dorado navideño */
+}
+
+#btn-musica {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Estilo Tarjeta Polaroid */
+.polaroid {
+    background: #ffffff;
+    padding: 15px 15px 30px 15px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    width: 300px;
+    transition: transform 0.3s ease;
+}
+
+/* Ligera inclinación alternada para darle realismo */
+.polaroid:nth-child(odd) { transform: rotate(-2deg); }
+.polaroid:nth-child(even) { transform: rotate(2deg); }
+
+.contenedor-raspa {
+    position: relative;
+    width: 270px;
+    height: 270px;
+    overflow: hidden;
+    background-color: #eee;
+}
+
+.contenedor-raspa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+}
+
+.capa-raspa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none; /* Evita que la pantalla haga scroll mientras raspa en el celular */
+}
+
+.dedicatoria {
+    color: #2c3e50;
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    margin-top: 15px;
+    line-height: 1.2;
+}
