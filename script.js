@@ -1,6 +1,7 @@
 // Control de música
 const btnMusica = document.getElementById('btn-musica');
 const audio = document.getElementById('musica-fondo');
+audio.volume = 0.5; // Volumen inicial al 50% para que sea agradable
 let reproduciendo = false;
 
 btnMusica.addEventListener('click', () => {
@@ -15,8 +16,11 @@ btnMusica.addEventListener('click', () => {
 });
 
 // Lógica del efecto Raspa y Gana para cada tarjeta
-document.querySelectorAll('.capa-raspa').forEach((canvas) => {
+document.querySelectorAll('.polaroid').forEach((tarjeta) => {
+    const canvas = tarjeta.querySelector('.capa-raspa');
+    const dedicatoria = tarjeta.querySelector('.dedicatoria');
     const ctx = canvas.getContext('2d');
+    
     canvas.width = 270;
     canvas.height = 270;
 
@@ -37,10 +41,20 @@ document.querySelectorAll('.capa-raspa').forEach((canvas) => {
     let raspando = false;
 
     function raspar(x, y) {
-        // Esta línea mágica hace que el pincel "borre" en lugar de pintar
+        // Inicia la música automáticamente la primera vez que raspa
+        if (!reproduciendo) {
+            btnMusica.click();
+        }
+        
+        // Revela el mensaje de esta tarjeta Polaroid
+        if (!dedicatoria.classList.contains('revelada')) {
+            dedicatoria.classList.add('revelada');
+        }
+
+        // Borra la capa plateada
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2); // 22 es el grosor del dedo/borrador
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
         ctx.fill();
     }
 

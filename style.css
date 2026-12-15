@@ -87,4 +87,14 @@ h1 {
     font-size: 1.6rem;
     margin-top: 15px;
     line-height: 1.2;
+    /* Oculto al inicio con aparición suave */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Clase que activaremos con JavaScript al raspar */
+.dedicatoria.revelada {
+    opacity: 1;
+    transform: translateY(0);
 }
